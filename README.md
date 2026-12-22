@@ -108,6 +108,12 @@ it specifically finds a GPS tag) so you can strip it yourself first if that matt
 If it stays dead, drop QR images into the Receive tab instead; screenshots decode
 better than photos anyway.
 
+On a hosted copy, also check the server's `Permissions-Policy` header:
+`curl -sI <url> | grep -i permissions-policy`. It must allow the camera (`camera=(self)`
+or no `camera` entry), not `camera=()`. The gateway sets this header, not the page: the
+gwei.domains gateway sent `camera=()` until
+[lucadonnoh/gwei-names#57](https://github.com/lucadonnoh/gwei-names/pull/57).
+
 ## Deploy to Ethereum Swarm
 
 ```bash
